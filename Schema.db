@@ -1,0 +1,83 @@
+title Clinic Appointment and Diagnostics Platform
+
+patients [icon: user, color: blue] {
+  id serial pk
+  firstName varchar(50)
+  lastName varchar(50)
+  dateOfBirth date
+  email varchar(20)
+  phone varchar(15)
+  address text
+}
+
+doctors [icon: user-check, color: green] {
+  id serial pk
+  firstName varchar(50)
+  lastName varchar(50)
+  specialty text
+  licenseNumber int
+  email varchar(50)
+  phone int
+}
+
+appointments [icon: calendar, color: yellow] {
+  id serial pk
+  patient_Id varchar(50) fk
+  doctorId int fk
+  scheduledAt timestamp
+  status text
+  reason text
+  notes text
+}
+
+diagnostics [icon: activity, color: purple] {
+  id serial pk
+  appointment_Id int fk
+  testType text
+  orderedAt timestamp
+  status text
+}
+
+diagnostic_tests [icon: file-text, color: orange] {
+  id serial pk
+  diagnostic_Id int fk
+  resultValue text
+  resultDate timestamp
+  interpretation text
+}
+
+reports [icon: reports, colors]{
+  report_id serial pk
+  consultant_test_id fk not null
+  report_summary text
+  generated_at timestamp
+
+} 
+
+consultations[icon : consultations]{
+  consultant_id serial pk
+  patient_Id int
+  appointment_Id int
+  doctor_id int 
+  descripition text
+}
+
+payments[icon: dollar-sign, color: navy]{
+  id serial pk
+  appointment_id int
+  consultation_id int
+  amount int
+  payment_method decimal
+  paid_at timestamp
+
+}
+
+appointments.patientId > patients.id
+appointments.doctorId > doctors.id
+consultations.patient_id < doctors.id
+diagnostic_tests.diagnostic_Id < diagnostics.appointment_Id
+appointments.patient_Id - payments.consultation_id
+diagnostics.appointmentId > appointments.id
+payments.appontment_id > consultations.appointment_Id
+diagnostic_tests.resultValue - reports.report_id
+consultations.patient_Id - diagnostics.appointment_Id
